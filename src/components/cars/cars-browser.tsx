@@ -3,7 +3,7 @@
 import { Filter, RotateCcw, SearchX, SlidersHorizontal, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { CarCard } from "@/components/cars/car-card";
 import { Button, buttonStyles } from "@/components/ui/button";
 import { Container } from "@/components/ui/layout-bits";
@@ -13,28 +13,77 @@ import { useLuxe } from "@/lib/store";
 
 type SortKey = "featured" | "price-asc" | "price-desc";
 
+type SearchParamsLike = { get(name: string): string | null };
+
+/** Reads the filters from a query string, ignoring unknown sort values. */
+function parseFilters(params: SearchParamsLike) {
+  const rawSort = params.get("sort");
+  return {
+    term: params.get("search") ?? "",
+    brand: params.get("brand") ?? "",
+    type: params.get("type") ?? "",
+    maxPrice: params.get("max") ?? "",
+    sort: (rawSort === "price-asc" || rawSort === "price-desc" ? rawSort : "featured") as SortKey,
+  };
+}
+
+/** Canonical query string written to the address bar for the given filters. */
+function serializeFilters(filters: {
+  term: string;
+  brand: string;
+  type: string;
+  maxPrice: string;
+  sort: SortKey;
+}): string {
+  const next = new URLSearchParams();
+  if (filters.term.trim()) next.set("search", filters.term.trim());
+  if (filters.brand) next.set("brand", filters.brand);
+  if (filters.type) next.set("type", filters.type);
+  if (filters.maxPrice) next.set("max", filters.maxPrice);
+  if (filters.sort !== "featured") next.set("sort", filters.sort);
+  return next.toString();
+}
+
 export function CarsBrowser() {
   const params = useSearchParams();
   const { cars, ready } = useLuxe();
 
-  const [term, setTerm] = useState(() => params.get("search") ?? "");
-  const [brand, setBrand] = useState(() => params.get("brand") ?? "");
-  const [type, setType] = useState(() => params.get("type") ?? "");
-  const [maxPrice, setMaxPrice] = useState(() => params.get("max") ?? "");
-  const [sort, setSort] = useState<SortKey>(() => {
-    const value = params.get("sort");
-    return value === "price-asc" || value === "price-desc" ? value : "featured";
-  });
+  const initial = parseFilters(params);
+  const [term, setTerm] = useState(initial.term);
+  const [brand, setBrand] = useState(initial.brand);
+  const [type, setType] = useState(initial.type);
+  const [maxPrice, setMaxPrice] = useState(initial.maxPrice);
+  const [sort, setSort] = useState<SortKey>(initial.sort);
+
+  // Queries this component has written itself and that useSearchParams has not
+  // reported back yet. Their echo must not overwrite newer input: clearing the
+  // search and immediately picking a brand used to race, and the stale echo
+  // reset the brand back to "all".
+  const writtenQueries = useRef<string[]>([]);
+  const paramsQuery = serializeFilters(parseFilters(params));
+  const currentParamsQuery = useRef(paramsQuery);
+  useEffect(() => {
+    currentParamsQuery.current = paramsQuery;
+  }, [paramsQuery]);
 
   // Keep every filter in sync when the query string changes from elsewhere
-  // (header search, browser back/forward, deep links).
+  // (header search, browser back/forward, deep links), ignoring our own echo.
   useEffect(() => {
-    const value = params.get("sort");
-    setTerm(params.get("search") ?? "");
-    setBrand(params.get("brand") ?? "");
-    setType(params.get("type") ?? "");
-    setMaxPrice(params.get("max") ?? "");
-    setSort(value === "price-asc" || value === "price-desc" ? value : "featured");
+    const incoming = parseFilters(params);
+    const incomingQuery = serializeFilters(incoming);
+    const pending = writtenQueries.current;
+    const echoIndex = pending.indexOf(incomingQuery);
+    if (echoIndex !== -1) {
+      if (echoIndex === pending.length - 1) pending.length = 0;
+      else pending.splice(echoIndex, 1);
+      return;
+    }
+    pending.length = 0;
+    setTerm(incoming.term);
+    setBrand(incoming.brand);
+    setType(incoming.type);
+    setMaxPrice(incoming.maxPrice);
+    setSort(incoming.sort);
   }, [params]);
 
   const deferredTerm = useDeferredValue(term);
@@ -80,13 +129,11 @@ export function CarsBrowser() {
   const hasFilters = Boolean(term || brand || type || maxPrice || sort !== "featured");
 
   useEffect(() => {
-    const next = new URLSearchParams();
-    if (term.trim()) next.set("search", term.trim());
-    if (brand) next.set("brand", brand);
-    if (type) next.set("type", type);
-    if (maxPrice) next.set("max", maxPrice);
-    if (sort !== "featured") next.set("sort", sort);
-    const query = next.toString();
+    const query = serializeFilters({ term, brand, type, maxPrice, sort });
+    if (query !== currentParamsQuery.current) {
+      writtenQueries.current.push(query);
+      currentParamsQuery.current = query;
+    }
     window.history.replaceState(null, "", query ? `/cars?${query}` : "/cars");
   }, [term, brand, type, maxPrice, sort]);
 
