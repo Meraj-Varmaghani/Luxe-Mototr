@@ -7,6 +7,20 @@ import globalTeardown from "./global-teardown.mjs";
 
 const tmpBase = path.resolve(os.tmpdir());
 
+/** Creates a throwaway folder outside the OS temp directory in a writable place. */
+function mkdtempOutsideTemp() {
+  // On POSIX os.tmpdir() is usually /tmp, so its parent is / and not writable.
+  const candidates = [path.dirname(tmpBase), os.homedir(), process.cwd()];
+  for (const base of candidates) {
+    try {
+      return fs.mkdtempSync(path.join(base, "luxe-motors-e2e-outside-"));
+    } catch {
+      // Not writable: try the next candidate.
+    }
+  }
+  throw new Error("could not create a test directory outside the OS temp directory");
+}
+
 function withRunDir(runDir, fn) {
   const previous = process.env.E2E_RUN_DIR;
   process.env.E2E_RUN_DIR = runDir;
@@ -40,8 +54,7 @@ test("refuses E2E_RUN_DIR that is not a luxe-motors-e2e* folder and leaves it in
 });
 
 test("refuses a matching name outside the OS temp directory", async () => {
-  const outsideBase = path.dirname(tmpBase);
-  const runDir = fs.mkdtempSync(path.join(outsideBase, "luxe-motors-e2e-outside-"));
+  const runDir = mkdtempOutsideTemp();
   fs.writeFileSync(path.join(runDir, "sentinel.txt"), "keep");
   const warnings = [];
   const originalWarn = console.warn;
