@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { resolveSafeTempRoot } from "./temp-guard.mjs";
+import { resolveSafeTempRoot } from "./temp-guard.cjs";
 
 const runDir = process.argv[2];
 if (!runDir) process.exit(1);

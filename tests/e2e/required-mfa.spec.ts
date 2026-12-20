@@ -9,7 +9,7 @@ import { expect, request as playwrightRequest, test } from "@playwright/test";
 import { generateTotp } from "../../src/lib/mfa";
 import { AGENT, OWNER } from "./accounts.mjs";
 import { RECOVERY_CODE_PATTERN, type E2eAccount } from "./helpers";
-import { resolveSafeTempRoot } from "./temp-guard.mjs";
+import { resolveSafeTempRoot } from "./temp-guard.cjs";
 
 const root = process.cwd();
 const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");

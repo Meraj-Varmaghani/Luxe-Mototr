@@ -3,11 +3,15 @@ title = "Luxe Motors gitleaks configuration"
 [extend]
 useDefault = true
 
-# Known non-secret fixtures in unit tests. Everything else uses the upstream
-# gitleaks rules unchanged.
+# Known non-secret fixtures and storage keys. Everything else uses the upstream
+# rules unchanged. The legacy page names three browser localStorage keys in
+# SCREAMING_SNAKE assignments; they are public constants, not API keys.
 [allowlist]
-description = "Published RFC 6238 test vector and throwaway unit-test password"
+description = "Published RFC 6238 test vector, throwaway unit-test password and legacy localStorage key names"
 regexes = [
   '''GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ''',
   '''dual-identifier-pass-1''',
+  '''luxe_motors_cars_fa_v1''',
+  '''luxe_motors_saved_fa_v1''',
+  '''luxe_motors_reservations_fa_v1''',
 ]

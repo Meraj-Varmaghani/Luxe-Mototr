@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { resolveSafeTempRoot, sweepStaleTempRoots } from "./temp-guard.mjs";
+import { resolveSafeTempRoot, sweepStaleTempRoots } from "./temp-guard.cjs";
 
 const tmpBase = path.resolve(os.tmpdir());
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");

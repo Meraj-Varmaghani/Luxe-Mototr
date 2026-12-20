@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { AGENT, MAIL_FROM, MFA_ADMIN, OWNER, SALES_EMAIL, SMTP_HOST } from "./accounts.mjs";
 import { startSmtpSink } from "./smtp-sink.mjs";
-import { resolveSafeTempRoot, sweepStaleTempRoots } from "./temp-guard.mjs";
+import { resolveSafeTempRoot, sweepStaleTempRoots } from "./temp-guard.cjs";
 
 function fail(message) {
   console.error(`[e2e] ${message}`);

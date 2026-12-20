@@ -1,6 +1,14 @@
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
+// CommonJS on purpose: Playwright loads *.spec.ts (and everything they import)
+// through its CommonJS transform, while global-teardown.mjs is loaded as an ES
+// module. With a shared .mjs the worker's CommonJS-compiled copy was reused by
+// the main process as ESM and the named exports disappeared on CI; a .cjs guard
+// is compiled the same way for every caller.
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- .cjs helper must stay CommonJS for Playwright
+const fs = require("node:fs");
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- .cjs helper must stay CommonJS for Playwright
+const os = require("node:os");
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- .cjs helper must stay CommonJS for Playwright
+const path = require("node:path");
 
 /** True when target is strictly inside base (same path or outside fails). */
 function isInside(base, target) {
@@ -18,7 +26,7 @@ function isInside(base, target) {
  * @param {{ tmpDir?: string, repoRoot?: string }} [options]
  * @returns {string}
  */
-export function resolveSafeTempRoot(dbPath, { tmpDir = os.tmpdir(), repoRoot } = {}) {
+function resolveSafeTempRoot(dbPath, { tmpDir = os.tmpdir(), repoRoot } = {}) {
   if (!dbPath || typeof dbPath !== "string") {
     throw new Error("E2E_DB_PATH is required (set by playwright.config.ts).");
   }
@@ -70,7 +78,7 @@ export function resolveSafeTempRoot(dbPath, { tmpDir = os.tmpdir(), repoRoot } =
  * @param {{ tmpDir?: string, repoRoot?: string, keep?: string }} [options]
  * @returns {number} number of folders removed
  */
-export function sweepStaleTempRoots({ tmpDir = os.tmpdir(), repoRoot, keep } = {}) {
+function sweepStaleTempRoots({ tmpDir = os.tmpdir(), repoRoot, keep } = {}) {
   const tmpBase = path.resolve(tmpDir);
   const keepPath = keep ? path.resolve(keep) : undefined;
   let removed = 0;
@@ -99,3 +107,6 @@ export function sweepStaleTempRoots({ tmpDir = os.tmpdir(), repoRoot, keep } = {
   }
   return removed;
 }
+
+exports.resolveSafeTempRoot = resolveSafeTempRoot;
+exports.sweepStaleTempRoots = sweepStaleTempRoots;
