@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="داشبورد مدیریت موجودی و رزروهای لوکس موتورز." />
+    <title>پنل مدیریت - لوکس موتورز</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <a class="logo" href="../index.html">لوکس موتورز</a>
+
+        <div class="menu">
+          <a href="../index.html">خانه</a>
+          <a href="cars.html">خودروها</a>
+          <a href="about.html">درباره ما</a>
+          <a href="contact.html">تماس با ما</a>
+        </div>
+
+        <div class="actions">
+          <button id="logout-btn" type="button">خروج</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="admin-header">
+        <h1>داشبورد مدیریت</h1>
+      </div>
+
+      <section class="admin-stats">
+        <div class="admin-stat-card">
+          <h3 id="stat-total-cars">۳</h3>
+          <p>تعداد کل خودروها</p>
+        </div>
+        <div class="admin-stat-card">
+          <h3 id="stat-active-discounts">۱</h3>
+          <p>تخفیف‌های فعال</p>
+        </div>
+        <div class="admin-stat-card">
+          <h3 id="stat-bookings-count">۰</h3>
+          <p>رزروهای فعال</p>
+        </div>
+        <div class="admin-stat-card">
+          <h3 id="stat-inventory-value">۴۴۵,۰۰۰ دلار</h3>
+          <p>ارزش کل موجودی</p>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <div class="admin-section-bar">
+          <div class="section-title">
+            <h2>مدیریت خودروها</h2>
+          </div>
+          <button type="button" id="reset-demo-btn" class="reset-btn">بازنشانی داده‌های نمونه</button>
+        </div>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>تصویر</th>
+                <th>نام خودرو</th>
+                <th>نوع</th>
+                <th>قیمت</th>
+                <th>تخفیف</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <div class="section-title">
+          <h2>رزروها و درخواست‌های تست درایو</h2>
+        </div>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>کد پیگیری</th>
+                <th>نوع درخواست</th>
+                <th>خودرو</th>
+                <th>مشتری</th>
+                <th>تاریخ و تحویل</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="reservations-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <div class="section-title">
+          <h2 id="admin-form-heading">افزودن خودروی جدید</h2>
+        </div>
+
+        <form class="admin-form">
+          <div class="form-group">
+            <label for="car-name">نام خودرو (به انگلیسی)</label>
+            <input type="text" id="car-name" placeholder="مثلاً Porsche 911" />
+          </div>
+
+          <div class="form-group">
+            <label for="car-brand">برند</label>
+            <select id="car-brand">
+              <option value="">انتخاب برند</option>
+              <option value="bmw">BMW</option>
+              <option value="mercedes">Mercedes</option>
+              <option value="ferrari">Ferrari</option>
+              <option value="porsche">Porsche</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="car-type">نوع بدنه</label>
+            <select id="car-type">
+              <option value="">انتخاب نوع بدنه</option>
+              <option value="suv">شاسی‌بلند</option>
+              <option value="sedan">سدان</option>
+              <option value="coupe">کوپه</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="car-price">قیمت (دلار)</label>
+            <input type="number" id="car-price" placeholder="مثلاً 150000" min="0" />
+          </div>
+
+          <div class="form-group">
+            <label for="car-discount">تخفیف (درصد)</label>
+            <input type="number" id="car-discount" placeholder="مثلاً 10" min="0" max="90" />
+          </div>
+
+          <div class="form-group">
+            <label for="car-image-upload">تصویر خودرو</label>
+            <input type="file" id="car-image-upload" accept="image/*" />
+            <img id="image-preview" class="image-preview" src="" alt="پیش‌نمایش تصویر" />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="car-description">توضیحات</label>
+            <textarea id="car-description" placeholder="توضیح کوتاهی درباره خودرو بنویسید..."></textarea>
+          </div>
+
+          <p id="admin-form-message" class="form-status full-width" aria-live="polite"></p>
+
+          <div class="admin-form-actions full-width">
+            <button type="button" id="add-car-btn" class="submit-btn">افزودن خودرو</button>
+            <button type="button" id="cancel-edit-btn" class="cancel-btn" style="display: none">
+              انصراف از ویرایش
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="company">
+          <h3>لوکس موتورز</h3>
+          <p>خودروهای لوکس، عملکرد بی‌نظیر و خدمات ویژه.</p>
+        </div>
+
+        <div class="quick-links">
+          <h3>دسترسی سریع</h3>
+          <a href="../index.html">خانه</a>
+          <a href="cars.html">خودروها</a>
+          <a href="about.html">درباره ما</a>
+          <a href="contact.html">تماس با ما</a>
+        </div>
+
+        <div class="contact">
+          <h3>اطلاعات تماس</h3>
+          <p class="address">نیویورک، ایالات متحده</p>
+          <p class="phone" dir="ltr">+1 123 456 789</p>
+          <p class="email">info@luxemotors.com</p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>© ۲۰۲۶ لوکس موتورز. تمامی حقوق محفوظ است.</p>
+      </div>
+    </footer>
+
+    <script src="../js/cars-data.js"></script>
+    <script src="../js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+title = "Luxe Motors gitleaks configuration"
+
+[extend]
+useDefault = true
+
+# Known non-secret fixtures in unit tests. Everything else uses the upstream
+# gitleaks rules unchanged.
+[allowlist]
+description = "Published RFC 6238 test vector and throwaway unit-test password"
+regexes = [
+  '''GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ''',
+  '''dual-identifier-pass-1''',
+]

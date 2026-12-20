@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="مشخصات کامل، محاسبه اقساط و رزرو آنلاین خودرو در لوکس موتورز." />
+    <title>جزئیات خودرو - لوکس موتورز</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <a class="logo" href="../index.html">لوکس موتورز</a>
+
+        <div class="menu">
+          <a href="../index.html">خانه</a>
+          <a class="active" href="cars.html">خودروها</a>
+          <a href="about.html">درباره ما</a>
+          <a href="contact.html">تماس با ما</a>
+        </div>
+
+        <div class="actions">
+          <div class="search-box" id="search-box">
+            <input type="text" placeholder="جستجوی خودرو..." aria-label="جستجوی خودرو" />
+          </div>
+          <button id="search-btn" type="button">جستجو</button>
+          <a class="nav-btn" href="login.html">ورود</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="page-breadcrumb">
+        <a class="back-link" href="cars.html">→ بازگشت به همه خودروها</a>
+      </div>
+
+      <section>
+        <div class="car-main">
+          <div class="car-detail-image">
+            <img id="car-image" src="../images/bmw-m4.webp" alt="خودرو" />
+          </div>
+          <div class="car-info">
+            <h1 id="car-name">BMW M4</h1>
+
+            <p id="car-type" class="car-type-badge">کوپه</p>
+
+            <p class="price" id="car-price">۱۲۰,۰۰۰ دلار</p>
+
+            <p id="car-description">توضیحات خودرو</p>
+
+            <div class="detail-buying-actions">
+              <button type="button" id="reserve-now-btn" class="detail-primary-btn">
+                رزرو فوری (ودیعه ۱,۰۰۰ دلاری)
+              </button>
+              <button type="button" id="test-drive-btn" class="detail-secondary-btn">
+                رزرو تست درایو
+              </button>
+              <button type="button" id="save-car-btn" class="detail-save-btn">
+                ♡ ذخیره در گاراژ
+              </button>
+              <a class="car-info-contact-btn" href="contact.html">گفتگو با کارشناس</a>
+            </div>
+
+            <div class="buyer-assurances">
+              <span>✓ ضمانت تعویض ۷ روزه</span>
+              <span>✓ کارشناسی ۱۵۰ نقطه‌ای</span>
+              <span>✓ ارسال به سراسر کشور</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="financing-section">
+          <div class="financing-box">
+            <div class="financing-header">
+              <div>
+                <p class="modal-eyebrow">محاسبه شفاف اقساط</p>
+                <h2>تخمین اقساط ماهانه</h2>
+              </div>
+              <div class="financing-result">
+                <span>قسط ماهانه تقریبی (نرخ ۵.۹٪ سالانه)</span>
+                <strong id="monthly-estimate">۱,۸۱۸ دلار / ماه</strong>
+              </div>
+            </div>
+
+            <div class="financing-controls">
+              <div class="financing-control">
+                <div class="financing-label-row">
+                  <label for="down-payment">پیش‌پرداخت</label>
+                  <span id="down-payment-label">۲۰٪ (۲۴,۰۰۰ دلار)</span>
+                </div>
+                <input type="range" id="down-payment" min="10" max="50" step="5" value="20" />
+              </div>
+
+              <div class="financing-control">
+                <label for="loan-term">مدت اقساط</label>
+                <select id="loan-term">
+                  <option value="36">۳۶ ماهه</option>
+                  <option value="48">۴۸ ماهه</option>
+                  <option value="60" selected>۶۰ ماهه</option>
+                  <option value="72">۷۲ ماهه</option>
+                </select>
+              </div>
+
+              <div class="financing-control financing-summary-stat">
+                <span>مبلغ تسهیلات</span>
+                <strong id="financed-amount">۹۶,۰۰۰ دلار</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="specifications">
+          <h2>مشخصات فنی</h2>
+
+          <div id="specs-list"></div>
+        </div>
+        <div class="features">
+          <h2>امکانات و آپشن‌ها</h2>
+          <ul id="features-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="company">
+          <h3>لوکس موتورز</h3>
+          <p>خودروهای لوکس، عملکرد بی‌نظیر و خدمات ویژه.</p>
+        </div>
+
+        <div class="quick-links">
+          <h3>دسترسی سریع</h3>
+          <a href="../index.html">خانه</a>
+          <a href="cars.html">خودروها</a>
+          <a href="about.html">درباره ما</a>
+          <a href="contact.html">تماس با ما</a>
+        </div>
+
+        <div class="contact">
+          <h3>اطلاعات تماس</h3>
+          <p class="address">نیویورک، ایالات متحده</p>
+          <p class="phone" dir="ltr">+1 123 456 789</p>
+          <p class="email">info@luxemotors.com</p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>© ۲۰۲۶ لوکس موتورز. تمامی حقوق محفوظ است.</p>
+      </div>
+    </footer>
+
+    <script src="../js/cars-data.js"></script>
+    <script src="../js/car-details.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

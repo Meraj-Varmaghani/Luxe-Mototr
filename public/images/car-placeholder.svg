@@ -1,0 +1,21 @@
+/* eslint-disable @next/next/no-img-element */
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="بدون تصویر">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1b1f"/>
+      <stop offset="1" stop-color="#101013"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <g fill="none" stroke="#d4af37" stroke-opacity=".35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 315h460"/>
+    <path d="M210 315l40-95c8-19 26-31 47-31h170c21 0 39 12 47 31l40 95"/>
+    <path d="M270 315a34 34 0 1 0 68 0 34 34 0 1 0-68 0"/>
+    <path d="M462 315a34 34 0 1 0 68 0 34 34 0 1 0-68 0"/>
+    <path d="M290 220h220"/>
+  </g>
+  <text x="400" y="405" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="20" fill="#71717a">
+    تصویری برای این خودرو ثبت نشده است
+  </text>
+</svg>

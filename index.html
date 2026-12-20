@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوکس موتورز | LUXE MOTORS</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #0b0b0d; color: #e9e6df;
+    font-family: Vazirmatn, Tahoma, "Segoe UI", system-ui, sans-serif; text-align: center;
+  }
+  .box { max-width: 460px; padding: 32px 24px; }
+  .logo { font-size: 26px; letter-spacing: 4px; color: #d9b45b; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #8b8b93; margin-bottom: 26px; }
+  .spinner {
+    width: 34px; height: 34px; margin: 0 auto 18px; border-radius: 50%;
+    border: 3px solid #26262c; border-top-color: #d9b45b; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  p { font-size: 14px; line-height: 2; color: #b6b6bd; margin: 0 0 18px; }
+  a.btn {
+    display: inline-block; padding: 11px 26px; border-radius: 10px; text-decoration: none;
+    background: #d9b45b; color: #17171a; font-weight: 700; font-size: 14px;
+  }
+  a.btn:hover { background: #e7c877; }
+  .hint { margin-top: 22px; font-size: 12px; color: #6e6e77; line-height: 2; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="logo">LUXE MOTORS</div>
+    <div class="sub">لوکس موتورز</div>
+    <div class="spinner" aria-hidden="true"></div>
+    <p>در حال باز کردن سایت…</p>
+    <a class="btn" href="http://localhost:3000/">باز کردن سایت</a>
+    <div class="hint">
+      اگر سایت باز نشد، یعنی سرور محلی خاموش است.<br>
+      کافی است فایل <b>start.bat</b> را در همین پوشه اجرا کنی.
+    </div>
+  </div>
+  <script>
+    setTimeout(function () { window.location.replace("http://localhost:3000/"); }, 600);
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=http://localhost:3000/">
+  </noscript>
+</body>
+</html>

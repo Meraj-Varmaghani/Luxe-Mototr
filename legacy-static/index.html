@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="لوکس موتورز - کلکسیون خودروهای لوکس و اسپرت با قیمت‌گذاری شفاف، محاسبه اقساط و تحویل VIP."
+    />
+    <title>لوکس موتورز | LUXE MOTORS</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <a class="logo" href="index.html">لوکس موتورز</a>
+
+        <div class="menu">
+          <a class="active" href="index.html">خانه</a>
+          <a href="pages/cars.html">خودروها</a>
+          <a href="pages/about.html">درباره ما</a>
+          <a href="pages/contact.html">تماس با ما</a>
+        </div>
+
+        <div class="actions">
+          <div class="search-box" id="search-box">
+            <input type="text" placeholder="جستجوی خودرو..." aria-label="جستجوی خودرو" />
+          </div>
+          <button id="search-btn" type="button">جستجو</button>
+          <a class="nav-btn" href="pages/login.html">ورود</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-eyebrow">کلکسیون ۲۰۲۶ • نمایشگاه نیویورک</span>
+          <h1>تجربه‌ای ناب از رانندگی لوکس</h1>
+          <p>
+            مجموعه‌ای دست‌چین‌شده از برترین خودروهای لوکس و سوپراسپرت با قیمت شفاف، محاسبه لحظه‌ای
+            اقساط و ارسال با خودروبر مسقف تا درب منزل شما.
+          </p>
+
+          <div class="hero-cta-group">
+            <a class="hero-btn" href="pages/cars.html">مشاهده کلکسیون</a>
+            <button type="button" id="hero-booking-btn" class="hero-btn-secondary">
+              رزرو بازدید خصوصی
+            </button>
+          </div>
+
+          <div class="hero-trust-strip">
+            <span>✓ کارشناسی ۱۵۰ نقطه‌ای</span>
+            <span>✓ شرایط اقساط منعطف</span>
+            <span>✓ تحویل VIP در ۴۸ ساعت</span>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="images/bmw-m4.webp" alt="BMW M4" />
+          <div class="hero-floating-card">
+            <strong>رزرو آنلاین فوری</strong>
+            <span>ودیعه قابل استرداد ۱,۰۰۰ دلار • امکان تست درایو</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="featured-cars">
+        <div class="section-title">
+          <h2>خودروهای ویژه</h2>
+          <p class="section-subtitle">
+            برترین مدل‌های آماده تحویل فوری در نمایشگاه یا ارسال ویژه به محل شما.
+          </p>
+        </div>
+
+        <div class="featured-grid"></div>
+      </section>
+
+      <section class="buying-journey">
+        <div class="section-title">
+          <h2>تجربه خرید آسان و مطمئن</h2>
+          <p class="section-subtitle">
+            از انتخاب خودرو تا تحویل کلید، همه‌چیز برای آرامش و راحتی شما طراحی شده است.
+          </p>
+        </div>
+
+        <div class="journey-grid">
+          <div class="journey-card">
+            <span class="journey-step">۰۱</span>
+            <h3>بررسی و مقایسه</h3>
+            <p>خودروهای محبوبتان را در گاراژ ذخیره کنید، مشخصات فنی را ببینید و قیمت‌ها را مقایسه کنید.</p>
+          </div>
+          <div class="journey-card">
+            <span class="journey-step">۰۲</span>
+            <h3>تست درایو خصوصی</h3>
+            <p>زمان دلخواه خود را برای تست رانندگی در نمایشگاه یا محل مورد نظرتان رزرو کنید.</p>
+          </div>
+          <div class="journey-card">
+            <span class="journey-step">۰۳</span>
+            <h3>محاسبه شفاف اقساط</h3>
+            <p>در صفحه هر خودرو پیش‌پرداخت و مدت بازپرداخت را تنظیم و قسط ماهانه را همان لحظه ببینید.</p>
+          </div>
+          <div class="journey-card">
+            <span class="journey-step">۰۴</span>
+            <h3>تحویل VIP در محل</h3>
+            <p>در کمتر از یک دقیقه با ودیعه قابل استرداد خودرو را رزرو کرده و بیمه‌شده تحویل بگیرید.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cars">
+        <div class="section-title">
+          <h2>کلکسیون کامل خودروها</h2>
+          <p class="section-subtitle">بر اساس برند، نوع بدنه، بودجه یا قیمت مرتب‌سازی کنید.</p>
+        </div>
+
+        <div class="filters">
+          <div class="filter">
+            <label for="brand">برند</label>
+            <select id="brand">
+              <option value="">همه برندها</option>
+              <option value="bmw">BMW</option>
+              <option value="mercedes">Mercedes</option>
+              <option value="ferrari">Ferrari</option>
+            </select>
+          </div>
+
+          <div class="filter">
+            <label for="type">نوع بدنه</label>
+            <select id="type">
+              <option value="">همه انواع</option>
+              <option value="suv">شاسی‌بلند</option>
+              <option value="sedan">سدان</option>
+              <option value="coupe">کوپه</option>
+            </select>
+          </div>
+
+          <div class="filter">
+            <label for="price">حداکثر قیمت (دلار)</label>
+            <input type="number" id="price" placeholder="مثلاً 150000" min="0" />
+          </div>
+
+          <div class="filter">
+            <label for="sort-by">مرتب‌سازی</label>
+            <select id="sort-by">
+              <option value="featured">پیشنهادی</option>
+              <option value="price-asc">ارزان‌ترین</option>
+              <option value="price-desc">گران‌ترین</option>
+            </select>
+          </div>
+
+          <div class="filter filter-action">
+            <button type="button" id="reset-filters-btn" class="reset-btn">بازنشانی</button>
+          </div>
+        </div>
+
+        <div class="cars-grid"></div>
+
+        <p id="no-cars-message" class="empty-state" style="display: none">
+          هیچ خودرویی با فیلترهای انتخابی شما پیدا نشد. لطفاً فیلترها را تغییر دهید یا بازنشانی کنید.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="company">
+          <h3>لوکس موتورز</h3>
+          <p>خودروهای لوکس، عملکرد بی‌نظیر و خدمات ویژه.</p>
+        </div>
+
+        <div class="quick-links">
+          <h3>دسترسی سریع</h3>
+          <a href="index.html">خانه</a>
+          <a href="pages/cars.html">خودروها</a>
+          <a href="pages/about.html">درباره ما</a>
+          <a href="pages/contact.html">تماس با ما</a>
+        </div>
+
+        <div class="contact">
+          <h3>اطلاعات تماس</h3>
+          <p class="address">نیویورک، ایالات متحده</p>
+          <p class="phone" dir="ltr">+1 123 456 789</p>
+          <p class="email">info@luxemotors.com</p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>© ۲۰۲۶ لوکس موتورز. تمامی حقوق محفوظ است.</p>
+      </div>
+    </footer>
+
+    <script src="js/cars-data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cars-page.js"></script>
+  </body>
+</html>

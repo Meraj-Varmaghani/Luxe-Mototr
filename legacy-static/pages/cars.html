@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="مشاهده کلکسیون کامل خودروهای لوکس و اسپرت در لوکس موتورز." />
+    <title>همه خودروها - لوکس موتورز</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <a class="logo" href="../index.html">لوکس موتورز</a>
+
+        <div class="menu">
+          <a href="../index.html">خانه</a>
+          <a class="active" href="cars.html">خودروها</a>
+          <a href="about.html">درباره ما</a>
+          <a href="contact.html">تماس با ما</a>
+        </div>
+
+        <div class="actions">
+          <div class="search-box" id="search-box">
+            <input type="text" placeholder="جستجوی خودرو..." aria-label="جستجوی خودرو" />
+          </div>
+          <button id="search-btn" type="button">جستجو</button>
+          <a class="nav-btn" href="login.html">ورود</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="cars">
+        <div class="section-title">
+          <h1>همه خودروها</h1>
+          <p class="section-subtitle">
+            مشخصات فنی را مقایسه کنید، خودروها را در گاراژ ذخیره نمایید یا آنلاین رزرو کنید.
+          </p>
+        </div>
+        <div class="filters">
+          <div class="filter">
+            <label for="filter-search">جستجو</label>
+            <input id="filter-search" type="text" placeholder="نام مدل یا برند..." />
+          </div>
+          <div class="filter">
+            <label for="brand">برند</label>
+            <select id="brand">
+              <option value="">همه برندها</option>
+              <option value="bmw">BMW</option>
+              <option value="mercedes">Mercedes</option>
+              <option value="ferrari">Ferrari</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="type">نوع بدنه</label>
+            <select id="type">
+              <option value="">همه انواع</option>
+              <option value="suv">شاسی‌بلند</option>
+              <option value="sedan">سدان</option>
+              <option value="coupe">کوپه</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="price">حداکثر قیمت (دلار)</label>
+            <input id="price" type="number" placeholder="مثلاً 150000" min="0" />
+          </div>
+          <div class="filter">
+            <label for="sort-by">مرتب‌سازی</label>
+            <select id="sort-by">
+              <option value="featured">پیشنهادی</option>
+              <option value="price-asc">ارزان‌ترین</option>
+              <option value="price-desc">گران‌ترین</option>
+            </select>
+          </div>
+          <div class="filter filter-action">
+            <button type="button" id="reset-filters-btn" class="reset-btn">بازنشانی</button>
+          </div>
+        </div>
+
+        <div class="cars-grid"></div>
+
+        <p id="no-cars-message" class="empty-state" style="display: none">
+          هیچ خودرویی با فیلترهای انتخابی شما پیدا نشد. لطفاً فیلترها را تغییر دهید یا بازنشانی کنید.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="company">
+          <h3>لوکس موتورز</h3>
+          <p>خودروهای لوکس، عملکرد بی‌نظیر و خدمات ویژه.</p>
+        </div>
+
+        <div class="quick-links">
+          <h3>دسترسی سریع</h3>
+          <a href="../index.html">خانه</a>
+          <a href="cars.html">خودروها</a>
+          <a href="about.html">درباره ما</a>
+          <a href="contact.html">تماس با ما</a>
+        </div>
+
+        <div class="contact">
+          <h3>اطلاعات تماس</h3>
+          <p class="address">نیویورک، ایالات متحده</p>
+          <p class="phone" dir="ltr">+1 123 456 789</p>
+          <p class="email">info@luxemotors.com</p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>© ۲۰۲۶ لوکس موتورز. تمامی حقوق محفوظ است.</p>
+      </div>
+    </footer>
+
+    <script src="../js/cars-data.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/cars-page.js"></script>
+  </body>
+</html>

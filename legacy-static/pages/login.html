@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ورود به پنل مدیریت لوکس موتورز." />
+    <title>ورود مدیر - لوکس موتورز</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <a class="logo" href="../index.html">لوکس موتورز</a>
+        <div class="actions">
+          <a class="nav-btn" href="../index.html">بازگشت به سایت</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="login-wrapper">
+        <div class="login-box">
+          <h1>ورود به پنل مدیریت</h1>
+
+          <form id="login-form">
+            <div class="form-group">
+              <label for="username">نام کاربری</label>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                autocomplete="username"
+                placeholder="نام کاربری را وارد کنید"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password">رمز عبور</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="رمز عبور را وارد کنید"
+                required
+              />
+            </div>
+
+            <p class="login-error" id="login-error" aria-live="polite"></p>
+
+            <button type="submit">ورود</button>
+          </form>
+
+          <p class="login-hint">اطلاعات ورود آزمایشی — نام کاربری: admin / رمز عبور: admin</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="copyright">
+        <p>© ۲۰۲۶ لوکس موتورز. تمامی حقوق محفوظ است.</p>
+      </div>
+    </footer>
+
+    <script src="../js/login.js"></script>
+  </body>
+</html>
